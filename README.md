@@ -1,18 +1,20 @@
-# VacuumTube (Tampermonkey & Greasy Fork Edition)
+# VacuumTube Plus (With Added Support for Tampermonkey, User-Scripts & easily installable Greasy Fork scripts, directly from VaccumeTube Plus' settings page!
 
 > A fork of [VacuumTube](https://github.com) bringing YouTube Leanback to the desktop with built-in Tampermonkey support. Browse and install Greasy Fork userscripts directly inside the app without leaving the 10-foot UI, paste `.user.js` URLs, or load your own custom userscripts.
 
 <p>
     <a href="https://github.com">
-      <img alt="Upstream Stars" title="Upstream Stars" src="https://shields.io" />
+      <img alt="Stars" title="Stars" src="https://shields.io" />
     </a>
     <a href="https://github.com">
-      <img alt="Upstream Release" title="Upstream Release" src="https://shields.io">
+      <img alt="Release" title="Release" src="https://shields.io" />
     </a>
     <a href="https://github.com">
       <img alt="License" title="License" src="https://shields.io" />
     </a>
 </p>
+
+
 
 VacuumTube is an unofficial wrapper of YouTube Leanback (the console and Smart TV version of YouTube) for the desktop, with a built-in adblocker, SponsorBlock, and—in this fork—headless Tampermonkey userscript management and an in-app Greasy Fork script browser.
 
