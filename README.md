@@ -1,75 +1,88 @@
-# VacuumTube
+# VacuumTube (Tampermonkey & Greasy Fork Edition)
+
+> A fork of [VacuumTube](https://github.com) bringing YouTube Leanback to the desktop with built-in Tampermonkey support. Browse and install Greasy Fork userscripts directly inside the app without leaving the 10-foot UI, paste `.user.js` URLs, or load your own custom userscripts.
+
 <p>
-    <a href="https://github.com/shy1132/VacuumTube/stargazers">
-      <img alt="Stars" title="Stars" src="https://img.shields.io/github/stars/shy1132/VacuumTube?style=shield&label=%E2%AD%90%20Stars&branch=main&kill_cache=1%22" />
+    <a href="https://github.com">
+      <img alt="Upstream Stars" title="Upstream Stars" src="https://shields.io" />
     </a>
-    <a href="https://github.com/shy1132/VacuumTube/releases/latest">
-      <img alt="Latest Release" title="Latest Release" src="https://img.shields.io/github/v/release/shy1132/VacuumTube?style=shield&label=%F0%9F%9A%80%20Release">
+    <a href="https://github.com">
+      <img alt="Upstream Release" title="Upstream Release" src="https://shields.io">
     </a>
-    <a href="https://klausenbusk.github.io/flathub-stats/#ref=rocks.shy.VacuumTube&interval=infinity&downloadType=installs%2Bupdates">
-      <img alt="Flathub Downloads" title="Flathub Downloads" src="https://img.shields.io/badge/dynamic/json?color=informational&label=Downloads&logo=flathub&logoColor=white&query=%24.installs_total&url=https%3A%2F%2Fflathub.org%2Fapi%2Fv2%2Fstats%2Frocks.shy.VacuumTube">
-    </a>
-    <a href="https://github.com/shy1132/VacuumTube/blob/main/LICENSE">
-      <img alt="License" title="License" src="https://img.shields.io/github/license/shy1132/VacuumTube?label=%F0%9F%93%9C%20License" />
+    <a href="https://github.com">
+      <img alt="License" title="License" src="https://shields.io" />
     </a>
 </p>
 
-VacuumTube is an unofficial wrapper of YouTube Leanback (the console and Smart TV version of YouTube) for the desktop, with a built-in adblocker and minor enhancements.
+VacuumTube is an unofficial wrapper of YouTube Leanback (the console and Smart TV version of YouTube) for the desktop, with a built-in adblocker, SponsorBlock, and—in this fork—headless Tampermonkey userscript management and an in-app Greasy Fork script browser.
+
+## What's New in This Fork?
+
+- **Built-in Tampermonkey Engine**
+  - Runs the real Tampermonkey extension headlessly under the hood with full `GM_*` API compatibility, managed directly inside VacuumTube's native settings overlay without popup dashboards or browser tabs.
+- **In-App Greasy Fork Browser (Controller & Keyboard Ready)**
+  - Search and browse Greasy Fork scripts right inside VacuumTube using your controller D-pad or keyboard, complete with a **Leanback / TV Only** filter toggle, pagination, and pre-install compatibility warnings.
+- **Direct `.user.js` URL & Local Script Support**
+  - Paste any raw `.user.js` URL from Greasy Fork (or drop in your own custom userscripts) and toggle or remove installed scripts alongside SponsorBlock and other built-in enhancements.
 
 ## What exactly is this?
 
 It is **not** a custom client, YouTube Leanback is an official interface. This project simply encompasses it and makes it usable as a standalone desktop application.
 
-YouTube Leanback is just an HTML5 app, and so you *can* just use it in your browser by going to https://www.youtube.com/tv, but they intentionally block browsers unless it's one of their console or TV apps.
+YouTube Leanback is just an HTML5 app, and so you *can* just use it in your browser by going to https://youtube.com, but they intentionally block browsers unless it's one of their console or TV apps.
 
 You can technically bypass this by spoofing your user agent, but it isn't the same experience you'd get on a console or TV as it doesn't support controllers outside of the official app, and it's just a much more involved process to get it working.
 
 VacuumTube solves all of this by wrapping it with Electron, pretending to be the YouTube app, implementing controller *and* touch support, and overall making it a much better experience than just spoofing your user agent.
 
-If there's anything that you think makes it look lazy or half-baked, open an issue! The goal is to make it feel as official as possible, while also providing niceties like ad blocking, DeArrow and userstyles.
+For upstream issues unrelated to Tampermonkey or Greasy Fork integration, check the original [VacuumTube repository](https://github.com).
 
 ## Installing
+
+Prebuilt binaries for this fork can be created from source using the build instructions below (or downloaded from the [Releases page](https://github.com) if published). For official upstream releases without Tampermonkey integration:
 
 ### Windows
 
 If you don't know the difference, pick the Installer.
 
-- [Installer](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-Setup.exe)
+- [Installer](https://github.com)
 - Portable ZIP:
-  - [x64 / amd64](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-x64-Portable.zip)
-  - [Arm® 64](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-arm64-Portable.zip)
+  - [x64 / amd64](https://github.com)
+  - [Arm® 64](https://github.com)
 
 ### macOS
 
 Note that macOS builds are not yet signed, so they do not auto-update. For now, please periodically check for updates.
 
-- [Apple Silicon / M-series](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-arm64.dmg)
-- [Intel](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-x64.dmg)
-- [Universal](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-universal.dmg)
+- [Apple Silicon / M-series](https://github.com)
+- [Intel](https://github.com)
+- [Universal](https://github.com)
 
 ### Linux
 
-In most cases, you very likely want to use the [Flatpak](https://flathub.org/apps/rocks.shy.VacuumTube), which works across all distributions and common architectures.
+In most cases, you very likely want to use the [Flatpak](https://flathub.org), which works across all distributions and common architectures.
 
 Otherwise, you can use a distribution package or a portable one. If you don't know the difference, you likely want amd64.
 
 - amd64 / x86_64
-  - [AppImage](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-x86_64.AppImage)
-  - [Ubuntu/Debian/Mint (.deb)](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-amd64.deb)
-  - [tarball](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-x64.tar.gz)
+  - [AppImage](https://github.com)
+  - [Ubuntu/Debian/Mint (.deb)](https://github.com)
+  - [tarball](https://github.com)
 - Arm® 64 / aarch64
-  - [AppImage](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-arm64.AppImage)
-  - [Ubuntu/Debian/Mint (.deb)](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-arm64.deb)
-  - [tarball](https://github.com/shy1132/VacuumTube/releases/latest/download/VacuumTube-arm64.tar.gz)
- 
+  - [AppImage](https://github.com)
+  - [Ubuntu/Debian/Mint (.deb)](https://github.com)
+  - [tarball](https://github.com)
+
 ## Settings
 
 VacuumTube has some settings that you can change, which are located in the YouTube settings. They can also be opened by pressing `Ctrl+O` on your keyboard.
 
+- **Tampermonkey Userscripts (Fork Addition)**
+  - Browse Greasy Fork scripts using an XInput controller or keyboard, paste `.user.js` URLs directly, and toggle or delete installed userscripts right inside VacuumTube settings
 - Ad Block
   - Seamlessly blocks video and feed ads, not subject to YouTube's methods of preventing blockers
 - SponsorBlock
-  - Automatically skips sponsored (and/or other) segments in videos based on a [community-contributed database](https://sponsor.ajay.app/)
+  - Automatically skips sponsored (and/or other) segments in videos based on a [community-contributed database](https://ajay.app)
 - DeArrow
   - Replaces titles and thumbnails with more accurate, less sensationalized versions from a public crowdsourced database
 - Return Dislikes
@@ -77,7 +90,7 @@ VacuumTube has some settings that you can change, which are located in the YouTu
 - Block Continue Watching
   - Blocks the "Video paused. Continue watching?" prompt that appears after being idle for a while
 - Remove Super Resolution
-  - Removes \"Super resolution\" (AI upscaled) qualities from low quality videos
+  - Removes "Super resolution" (AI upscaled) qualities from low quality videos
 - Hide Shorts
   - Hides YouTube Shorts from the homepage
 - Guide Tabs
@@ -85,13 +98,13 @@ VacuumTube has some settings that you can change, which are located in the YouTu
 - Unlock Resolution
   - Removes monitor resolution cap and allows you to watch videos at any resolution
 - Filter Video Codecs
-  - Allows you to block specific video codecs, forcing YouTube to pick an alternative. Similiar to [h264ify](https://github.com/erkserkserks/h264ify), but more powerful
+  - Allows you to block specific video codecs, forcing YouTube to pick an alternative. Similar to [h264ify](https://github.com), but more powerful
 - Hardware Decoding
   - Uses your GPU to decode videos when possible
 - Wayland HDR (Linux)
-  - Enables HDR on Wayland (Linux) platforms, but can cause desaturated colors on unsupported platforms. Requires up to date drivers and a compatible Wayland compositor. See [HDR - Arch Wiki](https://wiki.archlinux.org/title/HDR)
+  - Enables HDR on Wayland (Linux) platforms, but can cause desaturated colors on unsupported platforms. Requires up to date drivers and a compatible Wayland compositor. See [HDR - Arch Wiki](https://archlinux.org)
 - Low Memory Mode
-  - Tells YouTube to enable it's low memory mode
+  - Tells YouTube to enable its low memory mode
 - Fullscreen
   - Enables fullscreen, and makes VacuumTube always launch in fullscreen
 - No Window Decorations
@@ -116,6 +129,15 @@ VacuumTube has some settings that you can change, which are located in the YouTu
   - Allows VacuumTube to be discovered by the YouTube mobile app on devices within the same local network (DIAL)
 - Automatic Updates
   - Download new versions in the background and install them when VacuumTube closes. When off, you can still check for updates from the About page
+
+## Tampermonkey & Greasy Fork Userscripts
+
+Open VacuumTube Settings (`Ctrl+O` or `R3`) and scroll to the **Tampermonkey Userscripts** section:
+
+- **Browse Greasy Fork:** Opens the built-in 10-foot script browser. Use your controller D-pad (or `Up`/`Down` arrow keys) to navigate, `A` (or `Enter`) to preview and install a script, and `B` (or `Esc`) to close.
+- **Leanback / TV Scope Toggle:** Filters Greasy Fork results to scripts built specifically for `youtube.com` / Leanback, or switches to all YouTube scripts with compatibility warnings.
+- **Paste `.user.js` URL:** Paste any direct `.user.js` link into the URL input box and click **Add URL** to install it into Tampermonkey.
+- **Manage Installed Scripts:** Click or press `Enter` on any installed script row to toggle it `ON` or `OFF`, click `✕` to remove it, and select **Reload YouTube TV** to apply changes immediately.
 
 ## Extra Input Mappings
 
@@ -168,15 +190,15 @@ The userstyles folder is located in the config folder mentioned below.
   - Opens a specific YouTube URL within Leanback. You'll be prompted to choose an account before the URL is opened.
   - If VacuumTube is already open, the URL is opened in the existing instance instead
   - The `https://` part is optional
-  - The `youtube.com/` also is optional
+  - The `youtube.com` also is optional
   - `youtu.be` links work too
-  - The smallest form is pure query parameters, like `v=Something` 
-  - `vacuumtube 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' --fullscreen`
-  - `vacuumtube --fullscreen 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'`
-  - `vacuumtube --fullscreen 'youtube.com/watch?v=dQw4w9WgXcQ'`
+  - The smallest form is pure query parameters, like `v=Something`
+  - `vacuumtube 'https://youtube.com' --fullscreen`
+  - `vacuumtube --fullscreen 'https://youtube.com'`
+  - `vacuumtube --fullscreen 'youtube.com'`
   - `vacuumtube --fullscreen 'watch?v=dQw4w9WgXcQ'`
   - `vacuumtube --fullscreen 'v=dQw4w9WgXcQ'`
-  - `vacuumtube --deeplink 'https://youtu.be/dQw4w9WgXcQ'`
+  - `vacuumtube --deeplink 'https://youtu.be'`
   - If using the Flatpak, you should swap `vacuumtube (args)` for `flatpak run rocks.shy.VacuumTube -- (args)`.
   - Flags VacuumTube doesn't know about (like Chromium flags) take the argument right after them as their value. To make sure a URL is always picked up, use `--deeplink`, put it after `--` (e.g. `vacuumtube --fullscreen -- 'v=dQw4w9WgXcQ'`), or give other flags their value with `=` (e.g. `--ozone-platform=wayland`)
 
@@ -200,12 +222,12 @@ Your config folder is located at:
 
 ## Building from Source
 
-You should always clone from the latest release tag, since latest commit may contain incomplete features and bugs.
+Ensure your unpacked Tampermonkey extension files are placed inside `extensions/tampermonkey/` before packaging.
 
-Builds will be created in the dist/ folder.
+Builds will be created in the `dist/` folder.
 
 ```sh
-git clone https://github.com/shy1132/VacuumTube
+git clone https://github.com
 cd VacuumTube
 
 # Install Dependencies
